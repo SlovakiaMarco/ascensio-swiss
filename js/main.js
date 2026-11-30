@@ -72,15 +72,21 @@ function initHeader(header, hero) {
     }
 
     let lastScrollY = window.scrollY;
+    // On phones and tablets the header stays put, so the hamburger is always reachable.
+    const autoHide = window.matchMedia('(min-width: 1200px)');
 
     const update = () => {
-        const scrollY = window.scrollY;
+        const scrollY = Math.max(window.scrollY, 0);
+
+        header.classList.toggle('is-scrolled', scrollY > 8);
 
         if (hero && header.classList.contains('section-nav')) {
             header.classList.toggle('is-over-hero', hero.getBoundingClientRect().bottom <= header.offsetHeight);
         }
 
-        if (!root.classList.contains('menu-open')) {
+        if (!autoHide.matches) {
+            header.classList.remove('is-hidden');
+        } else if (!root.classList.contains('menu-open')) {
             if (scrollY > lastScrollY + 6 && scrollY > 240) {
                 header.classList.add('is-hidden');
             } else if (scrollY < lastScrollY - 6 || scrollY <= 240) {
@@ -94,6 +100,7 @@ function initHeader(header, hero) {
     update();
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
+    window.addEventListener('pageshow', update);
     header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
 }
 
@@ -191,9 +198,9 @@ function initMobileMenu(lenis) {
                 </div>
                 <div class="mobile-menu-footer">
                     <div class="mobile-menu-contact">
-                        <a href="tel:+41775205626"><i class="fa-solid fa-phone" aria-hidden="true"></i> +41 77 520 56 26</a>
+                        <a href="tel:+393513912860"><i class="fa-solid fa-phone" aria-hidden="true"></i> +39 351 391 2860</a>
                         <a href="mailto:info@ascensioswiss.ch"><i class="fa-solid fa-envelope" aria-hidden="true"></i> info@ascensioswiss.ch</a>
-                        <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> 8132 Egg b. Zürich, Schweiz</span>
+                        <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Linthlistrasse 7, 8868 Oberurnen, Schweiz</span>
                     </div>
                     <a href="kontakt.html" class="btn btn--primary btn--invert">Projekt anfragen <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
@@ -1113,7 +1120,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
 
-    gsap.utils.toArray('.detail-nav a, .section-nav a, .nav-toggle').forEach((link, index) => {
+    // The hamburger is left out on purpose: it must be visible and tappable right away.
+    gsap.utils.toArray('.detail-nav a, .section-nav-links a, .section-nav-cta').forEach((link, index) => {
         gsap.from(link, {
             y: -10,
             autoAlpha: 0,
