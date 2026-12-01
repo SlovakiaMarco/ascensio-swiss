@@ -77,6 +77,10 @@ body {
     overflow-x: clip;
 }
 
+[hidden] {
+    display: none !important;
+}
+
 ::selection {
     background: var(--red);
     color: #fff;

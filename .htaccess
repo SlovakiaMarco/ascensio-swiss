@@ -1,0 +1,38 @@
+# Ascensio Swiss – Apache configuration
+# Pretty URLs: /kontakt serves kontakt.html, /kontakt.html redirects to /kontakt,
+# /index.html redirects to /.
+
+DirectoryIndex index.html
+Options -MultiViews -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # --- Projekte temporarily switched off --------------------------------
+    # The project gallery is empty until the references are updated.
+    # Delete the RewriteRule below to bring /projekte and /projekt back.
+    RewriteRule ^projekte?(\.html)?/?$ / [R=302,L,QSD]
+
+    # --- /index.html and /index -> / ----------------------------------------
+    RewriteCond %{THE_REQUEST} \s/+(.*/)?index(\.html)?[\s?] [NC]
+    RewriteRule ^(.*/)?index(\.html)?$ /$1 [R=301,L]
+
+    # --- /page.html -> /page (query string is kept) ------------------------
+    RewriteCond %{THE_REQUEST} \s/+([^?\s]+)\.html[\s?] [NC]
+    RewriteRule ^(.+)\.html$ /$1 [R=301,L]
+
+    # --- /page/ -> /page ---------------------------------------------------
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+    # --- /page serves page.html --------------------------------------------
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME}.html -f
+    RewriteRule ^(.+)$ $1.html [L]
+</IfModule>
+
+# Keep development files private if they are ever uploaded.
+<FilesMatch "^(README\.md|\.gitattributes)$">
+    Require all denied
+</FilesMatch>

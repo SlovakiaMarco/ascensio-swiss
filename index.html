@@ -57,13 +57,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css?v=20261130">
+    <link rel="stylesheet" href="css/style.css?v=20261201">
 
     <!-- External Libraries & Main JS -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.umd.js"></script>
-    <script src="js/main.js?v=20261130" defer></script>
+    <script src="js/main.js?v=20261201" defer></script>
     <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
 <body x-data="site" class="antialiased">
@@ -89,13 +89,12 @@
             </a>
             <div class="section-nav-links">
                 <a href="#hallenbau"><span>01</span> Hallenbau</a>
-                <a href="projekte.html"><span>02</span> Projekte</a>
-                <a href="#ablauf"><span>03</span> Ablauf</a>
-                <a href="ueber-uns.html"><span>04</span> Über uns</a>
-                <a href="#gewerke"><span>05</span> Leistungen</a>
-                <a href="kontakt.html"><span>06</span> Kontakt</a>
+                <a href="#ablauf"><span>02</span> Ablauf</a>
+                <a href="ueber-uns"><span>03</span> Über uns</a>
+                <a href="#gewerke"><span>04</span> Leistungen</a>
+                <a href="kontakt"><span>05</span> Kontakt</a>
             </div>
-            <a href="kontakt.html" class="section-nav-cta btn btn--primary btn--invert btn--sm">
+            <a href="kontakt" class="section-nav-cta btn btn--primary btn--invert btn--sm">
                 Projekt anfragen <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </a>
             <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menü öffnen">
@@ -223,7 +222,7 @@
             </div>
 
             <div class="hall-grid">
-                <a href="beton-skelettbau.html" class="hall-card-link" aria-label="Mehr über Beton-Skelettbau erfahren">
+                <a href="beton-skelettbau" class="hall-card-link" aria-label="Mehr über Beton-Skelettbau erfahren">
                     <article class="hall-card">
                         <div class="hall-card-visual" aria-hidden="true">
                             <span class="hall-card-visual-label">TRAGWERK / 01</span>
@@ -245,7 +244,7 @@
                     </article>
                 </a>
 
-                <a href="stahlhallen.html" class="hall-card-link" aria-label="Mehr über Stahlhallen erfahren">
+                <a href="stahlhallen" class="hall-card-link" aria-label="Mehr über Stahlhallen erfahren">
                     <article class="hall-card">
                         <div class="hall-card-visual" aria-hidden="true">
                             <span class="hall-card-visual-label">SPANNWEITE / 02</span>
@@ -267,7 +266,7 @@
                     </article>
                 </a>
 
-                <a href="gewerbe-buero.html" class="hall-card-link" aria-label="Mehr über Gewerbe- und Bürogebäude erfahren">
+                <a href="gewerbe-buero" class="hall-card-link" aria-label="Mehr über Gewerbe- und Bürogebäude erfahren">
                     <article class="hall-card">
                         <div class="hall-card-visual" aria-hidden="true">
                             <span class="hall-card-visual-label">NUTZUNG / 03</span>
@@ -297,24 +296,24 @@
         </div>
     </section>
 
-    <!-- PROJECTS -->
-    <section id="projekte" class="projects-teaser">
+    <!-- PROJECTS: vorübergehend ausgeblendet, bis die Referenzen aktualisiert sind (hidden entfernen zum Reaktivieren) -->
+    <section id="projekte" class="projects-teaser" hidden>
         <div class="projects-copy">
             <span class="section-eyebrow">02 / Einblicke</span>
             <h2 class="section-title section-title--sm">Projekte, die<br><span>Form annehmen.</span></h2>
             <p>Sehen Sie sich eine Auswahl unserer erfolgreich umgesetzten Projekte an – Referenzen aus der Schweiz sowie aus Mittel- und Westeuropa.</p>
-            <a href="projekte.html" class="btn btn--dark">Alle Projekte ansehen <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a href="projekte" class="btn btn--dark">Alle Projekte ansehen <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </div>
         <div class="projects-collage">
-            <a href="projekt.html?projekt=05" class="collage-item collage-item--main">
+            <a href="projekt?projekt=05" class="collage-item collage-item--main">
                 <img src="assets/projekte/projekt-05.jpg" alt="Referenzfoto 05" loading="lazy" data-parallax="5">
                 <span class="collage-tag">AS / 05 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
             </a>
-            <a href="projekt.html?projekt=06" class="collage-item">
+            <a href="projekt?projekt=06" class="collage-item">
                 <img src="assets/projekte/projekt-06.jpg" alt="Referenzfoto 06" loading="lazy" data-parallax="5">
                 <span class="collage-tag">AS / 06 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
             </a>
-            <a href="projekt.html?projekt=02" class="collage-item">
+            <a href="projekt?projekt=02" class="collage-item">
                 <img src="assets/projekte/projekt-02.jpg" alt="Referenzfoto 02" loading="lazy" data-parallax="5">
                 <span class="collage-tag">AS / 02 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
             </a>
@@ -327,7 +326,7 @@
         <div class="max-w-7xl mx-auto px-6">
             <div class="editorial-heading editorial-heading-dark mb-16">
                 <div>
-                    <span class="section-eyebrow">03 / Zusammenarbeit</span>
+                    <span class="section-eyebrow">02 / Zusammenarbeit</span>
                     <h2 class="section-title section-title--light">Vom Bedarf<br><span>zur Halle.</span></h2>
                 </div>
                 <p class="editorial-lead">
@@ -372,10 +371,10 @@
         <div class="max-w-7xl mx-auto px-6">
             <div class="about-grid">
                 <div class="about-copy">
-                    <span class="section-eyebrow">04 / Ascensio Swiss</span>
+                    <span class="section-eyebrow">03 / Ascensio Swiss</span>
                     <h2 class="section-title">Erfahrung,<br><span>die trägt.</span></h2>
                     <p>
-                        Ascensio Swiss ist ein Schweizer Bauunternehmen mit Sitz in Oberurnen (GL). Unser Kerngeschäft sind <strong>Beton- und Stahlhallen</strong> für Logistik, Produktion und Gewerbe – von der ersten Abklärung über die Planung bis zur Übergabe.
+                        Ascensio Swiss ist ein Schweizer Bauunternehmen mit Sitz in Oberurnen, Glarus. Unser Kerngeschäft sind <strong>Beton- und Stahlhallen</strong> für Logistik, Produktion und Gewerbe – von der ersten Abklärung über die Planung bis zur Übergabe.
                     </p>
                     <p>
                         Hinter uns stehen Fachleute mit mehr als 20 Jahren Erfahrung im Hallenbau und in zahlreichen Bauprojekten in Mittel- und Westeuropa. Eigene, qualifizierte Bauteams sorgen dafür, dass Planung und Ausführung zusammenpassen.
@@ -387,7 +386,7 @@
                         <span>Projekte in Mittel- und Westeuropa</span>
                     </div>
 
-                    <a href="ueber-uns.html" class="btn btn--dark">Lernen Sie uns kennen <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    <a href="ueber-uns" class="btn btn--dark">Lernen Sie uns kennen <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
 
                 <div class="about-visual">
@@ -450,7 +449,7 @@
     <section id="gewerke" class="secondary-services py-16 sm:py-20">
         <div class="max-w-7xl mx-auto px-6">
             <div class="secondary-services-copy">
-                <span class="section-eyebrow">05 / Ergänzend zum Hallenbau</span>
+                <span class="section-eyebrow">04 / Ergänzend zum Hallenbau</span>
                 <h2 class="section-title section-title--xs">Ergänzende Gewerke.<br><span>Wenn das Projekt es braucht.</span></h2>
                 <p>
                     Neben dem Hallenbau übernehmen wir auf Wunsch weitere Arbeiten – von Wasser und Heizung bis zur Elektroinstallation. Der Umfang wird projektbezogen abgestimmt.
@@ -473,7 +472,7 @@
         <div class="max-w-7xl mx-auto px-6 pt-20 pb-10">
             <div class="footer-lead">
                 <div>
-                    <span class="section-eyebrow">06 / Kontakt</span>
+                    <span class="section-eyebrow">05 / Kontakt</span>
                     <h2 class="section-title section-title--light footer-title">Planen Sie<br><span>eine Halle?</span></h2>
                     <p class="footer-lead-text">
                         Erzählen Sie uns von Ihrem Vorhaben. Gemeinsam klären wir, welche nächsten Schritte sinnvoll sind.
@@ -486,7 +485,7 @@
                         <button type="button" @click="modalOpen = true" class="btn btn--primary btn--invert">
                             Hallenprojekt anfragen <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                         </button>
-                        <a href="kontakt.html" class="btn btn--ghost">Kontaktseite <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                        <a href="kontakt" class="btn btn--ghost">Kontaktseite <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </div>
                 </div>
             </div>
@@ -505,11 +504,11 @@
                     <h3 class="footer-heading">Entdecken</h3>
                     <ul class="footer-links">
                         <li><a href="#hallenbau">Beton- &amp; Stahlhallen</a></li>
-                        <li><a href="projekte.html">Projekte</a></li>
+                        <li></li>
                         <li><a href="#ablauf">Projektablauf</a></li>
-                        <li><a href="ueber-uns.html">Über uns &amp; Team</a></li>
+                        <li><a href="ueber-uns">Über uns &amp; Team</a></li>
                         <li><a href="#gewerke">Ergänzende Leistungen</a></li>
-                        <li><a href="kontakt.html">Kontakt</a></li>
+                        <li><a href="kontakt">Kontakt</a></li>
                     </ul>
                 </div>
 
@@ -520,7 +519,7 @@
                         <p>Linthlistrasse 7</p>
                         <p>8868 Oberurnen</p>
                         <p>Schweiz</p>
-                        <p><a href="kontakt.html" class="hover:text-white">Kontakt &amp; Anfahrt</a></p>
+                        <p><a href="kontakt" class="hover:text-white">Kontakt &amp; Anfahrt</a></p>
                     </div>
                 </div>
             </div>
@@ -528,8 +527,8 @@
             <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-slate-500 text-[11px] gap-4 border-t border-white/10">
                 <p>© 2026 Ascensio Swiss. Alle Rechte vorbehalten.</p>
                 <div class="footer-legal-links">
-                    <a href="datenschutz.html">Datenschutz</a>
-                    <a href="cookie-richtlinie.html">Cookies</a>
+                    <a href="datenschutz">Datenschutz</a>
+                    <a href="cookie-richtlinie">Cookies</a>
                 </div>
             </div>
         </div>

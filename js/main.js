@@ -23,11 +23,12 @@ try {
 
 const MENU_ITEMS = [
     { number: '01', label: 'Hallenbau', hash: '#hallenbau' },
-    { number: '02', label: 'Projekte', href: 'projekte.html' },
-    { number: '03', label: 'Ablauf', hash: '#ablauf' },
-    { number: '04', label: 'Über uns', href: 'ueber-uns.html' },
-    { number: '05', label: 'Leistungen', hash: '#gewerke' },
-    { number: '06', label: 'Kontakt', href: 'kontakt.html' }
+    // Projekte is switched off until the gallery has content again:
+    // { number: '02', label: 'Projekte', href: 'projekte' },
+    { number: '02', label: 'Ablauf', hash: '#ablauf' },
+    { number: '03', label: 'Über uns', href: 'ueber-uns' },
+    { number: '04', label: 'Leistungen', hash: '#gewerke' },
+    { number: '05', label: 'Kontakt', href: 'kontakt' }
 ];
 
 document.addEventListener('alpine:init', () => {
@@ -172,11 +173,12 @@ function initMobileMenu(lenis) {
 
     const header = toggle.closest('.section-nav, .detail-topbar');
     const isHomepage = Boolean(document.querySelector('.hero-section'));
-    const currentFile = window.location.pathname.split('/').pop() || 'index.html';
-    const currentPage = currentFile === 'projekt.html' ? 'projekte.html' : currentFile;
+    // Works for pretty URLs (/kontakt) and for direct file access (/kontakt.html).
+    const currentFile = (window.location.pathname.split('/').pop() || 'index').replace(/\.html$/, '');
+    const currentPage = currentFile === 'projekt' ? 'projekte' : currentFile;
 
     const links = MENU_ITEMS.map((item, index) => {
-        const href = item.hash ? `${isHomepage ? '' : 'index.html'}${item.hash}` : item.href;
+        const href = item.hash ? `${isHomepage ? '' : './'}${item.hash}` : item.href;
         const current = !item.hash && item.href === currentPage ? ' aria-current="page"' : '';
 
         return `<a href="${href}" style="--i:${index}"${current}>`
@@ -202,7 +204,7 @@ function initMobileMenu(lenis) {
                         <a href="mailto:info@ascensioswiss.ch"><i class="fa-solid fa-envelope" aria-hidden="true"></i> info@ascensioswiss.ch</a>
                         <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Linthlistrasse 7, 8868 Oberurnen, Schweiz</span>
                     </div>
-                    <a href="kontakt.html" class="btn btn--primary btn--invert">Projekt anfragen <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    <a href="kontakt" class="btn btn--primary btn--invert">Projekt anfragen <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
             </div>
             <span class="hazard-strip" aria-hidden="true"></span>
