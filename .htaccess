@@ -3,7 +3,6 @@
 # /index.html redirects to /.
 
 DirectoryIndex index.html
-Options -MultiViews -Indexes
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
@@ -33,6 +32,8 @@ Options -MultiViews -Indexes
 </IfModule>
 
 # Keep development files private if they are ever uploaded.
-<FilesMatch "^(README\.md|\.gitattributes)$">
-    Require all denied
-</FilesMatch>
+<IfModule mod_authz_core.c>
+    <FilesMatch "^(README\.md|\.gitattributes)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>

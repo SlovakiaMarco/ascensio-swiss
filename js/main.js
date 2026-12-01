@@ -65,6 +65,32 @@ document.addEventListener('alpine:init', () => {
 });
 
 /* --------------------------------------------------------------------------
+   Opened straight from disk (file://): there is no server to map /kontakt to
+   kontakt.html, so point the pretty links at the real files instead.
+   -------------------------------------------------------------------------- */
+function useFileLinksWhenLocal() {
+    if (window.location.protocol !== 'file:') {
+        return;
+    }
+
+    document.querySelectorAll('a[href]').forEach((link) => {
+        const href = link.getAttribute('href');
+
+        if (/^([a-z][a-z0-9+.-]*:|#|\/)/i.test(href)) {
+            return;
+        }
+
+        const [, path, rest] = href.match(/^([^?#]*)(.*)$/);
+
+        if (path === '' || path === './' || path === '.') {
+            link.setAttribute('href', `index.html${rest}`);
+        } else if (!/\.[a-z0-9]+$/i.test(path)) {
+            link.setAttribute('href', `${path.replace(/\/$/, '')}.html${rest}`);
+        }
+    });
+}
+
+/* --------------------------------------------------------------------------
    Header: background over the hero, hide on scroll down, show on scroll up
    -------------------------------------------------------------------------- */
 function initHeader(header, hero) {
@@ -921,6 +947,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const smoothScroll = initSmoothScroll(header);
     initMobileMenu(smoothScroll);
+    useFileLinksWhenLocal();
     initPageTransitions();
 
     if (prefersReducedMotion || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
