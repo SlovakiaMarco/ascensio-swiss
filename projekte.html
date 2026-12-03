@@ -17,25 +17,33 @@
         })(document);
     </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css?v=20261201b">
+    <link rel="stylesheet" href="css/style.css?v=20261203">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.umd.js"></script>
-    <script src="js/main.js?v=20261201b" defer></script>
+    <script src="js/main.js?v=20261203" defer></script>
 </head>
 <body class="antialiased detail-page">
-    <header class="detail-topbar">
-        <a href="./" class="detail-back"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Startseite</a>
-        <a href="./" class="detail-brand"><img src="assets/logo.svg" alt="Ascensio Swiss – Startseite"></a>
-        <div class="detail-topbar-actions">
-            <nav class="detail-nav" aria-label="Hauptnavigation">
-                <a href="ueber-uns">Über uns</a><a href="kontakt">Kontakt</a>
-            </nav>
+    <nav class="section-nav section-nav--solid" aria-label="Hauptnavigation">
+        <div class="section-nav-inner">
+            <a href="./" class="section-nav-brand" aria-label="Ascensio Swiss – Startseite">
+                <img src="assets/logo.svg" alt="" aria-hidden="true">
+            </a>
+            <div class="section-nav-links">
+                <a href="./#hallenbau"><span>01</span> Hallenbau</a>
+                <a href="./#ablauf"><span>02</span> Ablauf</a>
+                <a href="ueber-uns"><span>03</span> Über uns</a>
+                <a href="./#gewerke"><span>04</span> Leistungen</a>
+                <a href="kontakt"><span>05</span> Kontakt</a>
+            </div>
+            <a href="kontakt" class="section-nav-cta btn btn--primary btn--invert btn--sm">
+                Projekt anfragen <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
             <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menü öffnen">
                 <span></span><span></span><span></span>
             </button>
         </div>
-    </header>
+    </nav>
     <main>
         <section class="page-heading">
             <span class="section-eyebrow">01 / Referenzen</span>

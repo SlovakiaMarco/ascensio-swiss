@@ -37,6 +37,9 @@
 }
 
 html {
+    /* Dark canvas: when iOS/Android over-scroll past the dark header or footer
+       ("rubber band"), no light strip shows. body keeps the light page colour. */
+    background-color: #0d1117;
     scroll-behavior: smooth;
     /* Android Chrome ignores overflow-x on body alone – without this the page can be dragged sideways. */
     overflow-x: hidden;
@@ -73,7 +76,8 @@ body {
     font-family: var(--font-sans);
     background-color: var(--concrete);
     color: var(--ink);
-    overflow-x: hidden;
+    /* Only clip (never "hidden") here: a hidden body next to the clipped html would
+       turn body into its own scroll box on older Safari and break scrolling. */
     overflow-x: clip;
 }
 
@@ -392,6 +396,22 @@ h3 {
     background: rgba(13, 17, 23, 0.9);
     -webkit-backdrop-filter: blur(16px);
     backdrop-filter: blur(16px);
+}
+
+/* Subpages: same header as the homepage, always solid and sticky (no hero behind it). */
+.section-nav--solid {
+    position: sticky;
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+    background: rgba(13, 17, 23, 0.94);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    color: #fff;
+}
+
+.section-nav-inner {
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
 }
 
 .section-nav.is-hidden,

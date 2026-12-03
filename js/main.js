@@ -135,7 +135,10 @@ function initHeader(header, hero) {
    Smooth scrolling (Lenis) + anchor links with header offset
    -------------------------------------------------------------------------- */
 function initSmoothScroll(header) {
-    if (prefersReducedMotion || typeof Lenis === 'undefined') {
+    // Smooth scrolling is a mouse/trackpad nicety. On touch devices (iOS Safari in
+    // particular) it fights the native momentum scroll and the collapsing address
+    // bar, which made pages jump back up – phones keep their native scrolling.
+    if (prefersReducedMotion || !hasFinePointer || typeof Lenis === 'undefined') {
         return null;
     }
 
@@ -961,6 +964,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         new Promise((resolve) => window.setTimeout(resolve, 2000))
     ]);
     gsap.registerPlugin(ScrollTrigger);
+    // Showing/hiding the mobile address bar must not trigger a full re-layout of the triggers.
+    ScrollTrigger.config({ ignoreMobileResize: true });
 
     const preloaderDuration = runPreloader(smoothScroll);
     const pageDelay = preloaderDuration || (root.classList.contains('wipe-in') ? 0.55 : 0.05);
